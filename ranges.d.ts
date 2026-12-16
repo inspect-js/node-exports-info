@@ -1,17 +1,23 @@
 declare const ranges: {
 	__proto__: null;
 	'>= 23.6 || ^22.18': 'strips-types';
-	'23 - 23.5 || 22.12 - 22.17 || ^20.19': 'require-esm';
-	'17.1 - 19 || 20 - 20.18 || ^21 || 22 - 22.11': 'pattern-trailers-no-dir-slash+json-imports';
+	'23 - 23.5 || 22.12 - 22.17': 'require-esm';
+	'^20.19': 'require-esm-no-ignore-invalid-exports';
+	'^21.5 || 22 - 22.11': 'pattern-trailers-no-dir-slash+json-imports+ignore-invalid-exports';
+	'17.1 - 19 || 20 - 20.18 || 21.0 - 21.4': 'pattern-trailers-no-dir-slash+json-imports';
 	'17.0': 'pattern-trailers-no-dir-slash';
 	'^16.14': 'pattern-trailers+json-imports';
 	'^14.19 || 16.10 - 16.13': 'pattern-trailers';
 	'16.9.x': 'pattern-trailers-no-node-addons';
 	'^12.20 || 14.13 - 14.18 || 15.x || 16.0 - 16.8': 'patterns';
-	'12.17 - 12.19 || ^13.13 || 14.0 - 14.12': 'broken-dir-slash-conditions';
-	'13.7 - 13.12': 'conditions';
-	'13.3 - 13.6': 'experimental';
-	'13.0 - 13.2': 'broken';
+	'12.19.x || 14.9 - 14.12': 'broken-dir-slash-conditions';
+	'14.6 - 14.8': 'broken-dir-slash-conditions-dot-segments+require-null-fallthrough';
+	'12.17 - 12.18 || ^13.14 || 14.1 - 14.5': 'broken-dir-slash-conditions-dot-segments+null-fallthrough';
+	'13.13 || 14.0': 'broken-dir-slash-conditions-dot-segments';
+	'13.10 - 13.12': 'conditions';
+	'13.7 - 13.9': 'conditions-main-fallback';
+	'13.2 - 13.6': 'experimental';
+	'13.0 - 13.1': 'broken';
 	'< 12.17': 'pre-exports';
 };
 

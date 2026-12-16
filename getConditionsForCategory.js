@@ -12,14 +12,17 @@ var nodeAddonsCategories = {
 	'pattern-trailers+json-imports': true,
 	'pattern-trailers-no-dir-slash': true,
 	'pattern-trailers-no-dir-slash+json-imports': true,
+	'pattern-trailers-no-dir-slash+json-imports+ignore-invalid-exports': true,
+	'require-esm-no-ignore-invalid-exports': true,
 	'require-esm': true,
 	'strips-types': true
 };
 
-// categories that support module-sync condition (added in v22.12)
+// categories that support module-sync condition (added in v22.12, backported to v20.19)
 /** @type {{ [k: string]: boolean | null | undefined }} */
 var moduleSyncCategories = {
 	__proto__: null,
+	'require-esm-no-ignore-invalid-exports': true,
 	'require-esm': true,
 	'strips-types': true
 };

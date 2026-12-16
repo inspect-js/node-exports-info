@@ -5,6 +5,15 @@ declare namespace getCategoryFlags {
 		patterns: boolean;
 		patternTrailers: boolean;
 		dirSlash: boolean;
+		mainFallback: boolean;
+		dotSegmentTargets: boolean;
+		strictSegments: boolean;
+		legacyTargetLookup: boolean;
+		selfReference: boolean;
+		selfReferenceFallthrough: boolean;
+		requireNullFallthrough: boolean;
+		importNullFallthrough: boolean;
+		ignoreInvalidExports: boolean;
 	}
 }
 

@@ -46,6 +46,43 @@ test('getConditionsForCategory', function (t) {
 	});
 
 	t.deepEqual(
+		getConditionsForCategory('experimental'),
+		['default'],
+		'`experimental` only has the `default` condition'
+	);
+	/** @type {import('../types').Category[]} */
+	var baseConditionCategories = [
+		'conditions-main-fallback',
+		'conditions',
+		'broken-dir-slash-conditions-dot-segments',
+		'broken-dir-slash-conditions-dot-segments+null-fallthrough',
+		'broken-dir-slash-conditions-dot-segments+require-null-fallthrough',
+		'broken-dir-slash-conditions'
+	];
+	forEach(baseConditionCategories, function (category) {
+		t.deepEqual(
+			getConditionsForCategory(category),
+			['import', 'node', 'require', 'default'],
+			'`' + category + '` has the base conditions'
+		);
+	});
+	t.deepEqual(
+		getConditionsForCategory('pattern-trailers-no-dir-slash+json-imports+ignore-invalid-exports'),
+		['import', 'node-addons', 'node', 'require', 'default'],
+		'`pattern-trailers-no-dir-slash+json-imports+ignore-invalid-exports` has the `node-addons` condition'
+	);
+	t.deepEqual(
+		getConditionsForCategory('require-esm-no-ignore-invalid-exports'),
+		['import', 'node-addons', 'node', 'require', 'module-sync', 'default'],
+		'`require-esm-no-ignore-invalid-exports` has both `node-addons` and `module-sync`'
+	);
+	t.deepEqual(
+		getConditionsForCategory('require-esm'),
+		['import', 'node-addons', 'node', 'require', 'module-sync', 'default'],
+		'`require-esm` has both `node-addons` and `module-sync`'
+	);
+
+	t.deepEqual(
 		getConditionsForCategory('pattern-trailers-no-node-addons'),
 		['import', 'node', 'require', 'default'],
 		'`pattern-trailers-no-node-addons` omits the `node-addons` condition'
