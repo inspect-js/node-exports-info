@@ -9,6 +9,9 @@
 		"./getCategoryFlags": "./getCategoryFlags.js",
 		"./getCategoryInfo": "./getCategoryInfo.js",
 		"./getConditionsForCategory": "./getConditionsForCategory.js",
+		"./getConditionsForRange": "./getConditionsForRange.js",
+		"./getFlagsForRange": "./getFlagsForRange.js",
+		"./getInfoForRange": "./getInfoForRange.js",
 		"./getRange": "./getRange.js",
 		"./getRangePairs": "./getRangePairs.js",
 		"./isCategory": "./isCategory.js",
@@ -58,7 +61,7 @@
 	},
 	"homepage": "https://github.com/inspect-js/node-exports-info#readme",
 	"dependencies": {
-		"node-package-field-info": "^1.0.0"
+		"node-package-field-info": "^1.1.0"
 	},
 	"devDependencies": {
 		"@arethetypeswrong/cli": "^0.18.4",

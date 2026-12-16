@@ -48,12 +48,41 @@ Every category is homogeneous: each [flag](#flags) has the same value for every 
  - `importNullFallthrough`: the same as `requireNullFallthrough`, under `import`
  - `ignoreInvalidExports`: an `exports` field that is not a string, an array, or an object (e.g. a number or a boolean) is ignored, as if it were absent. When `false`, it exports nothing (`ERR_PACKAGE_PATH_NOT_EXPORTED`), unless `mainFallback` applies
 
+## Ranges
+A consumer that supports a range of node versions (e.g. its `engines.node`) needs the behavior guaranteed across *every* version in that range. That is not necessarily the behavior of any one category, nor of the oldest or newest: for example, `>= 14` includes `14.0 - 14.8`, which allows `.` / `..` target segments, and `^16.14 || >= 17.1`, which reject percent-encoded dot segments.
+
+`getFlagsForRange` combines the flags of every category that overlaps the range, according to each flag’s polarity:
+ - a **feature** flag (`true` is the permissive behavior: something is supported or allowed) is `true` only if it is `true` in every overlapping category, ie, it can be relied on everywhere in the range
+ - a **restriction** flag (`true` is the strict behavior: something is rejected) is `true` if it is `true` in any overlapping category, ie, it must be respected somewhere in the range
+
+| flag | polarity | `true` means |
+| --- | --- | --- |
+| `patterns` | feature | `*` patterns work |
+| `patternTrailers` | feature | pattern trailers work |
+| `dirSlash` | feature | directory exports work |
+| `mainFallback` | feature | a missing `"."` falls back to `main` / `index` |
+| `dotSegmentTargets` | feature | `.` / `..` segments that stay inside the package are allowed |
+| `legacyTargetLookup` | feature | `require` gives targets extension / directory lookup |
+| `selfReference` | feature | self-reference is supported |
+| `selfReferenceFallthrough` | feature | a missing self-reference file falls through under `require` |
+| `requireNullFallthrough` | feature | a `null` condition value falls through under `require` |
+| `importNullFallthrough` | feature | a `null` condition value falls through under `import` |
+| `ignoreInvalidExports` | feature | a number / boolean `exports` is ignored |
+| `strictSegments` | restriction | percent-encoded dot segments and case-insensitive `node_modules` segments are rejected |
+
+For example, `getFlagsForRange('>= 14')` has `dotSegmentTargets: false` and `strictSegments: true`, and `getFlagsForRange('^16')` has `dirSlash: true` and `strictSegments: true`, but `patternTrailers: false`.
+
+`getConditionsForRange` returns the conditions supported in every overlapping category (narrowed by `moduleSystem`, if given), in the same order as `getConditionsForCategory`. If the range includes any version that does not support conditions at all (`pre-exports` or `broken`), it returns `null`, since no conditions are honored there; narrow the range first to get the conditions that apply wherever they are supported.
+
 ## Entry points
  - `node-exports-info/getCategoriesForRange`: takes a node semver version range; returns an array of categories that overlap it
  - `node-exports-info/getCategory`: takes an optional node semver version (defaults to the current node version); returns the latest category that matches it
  - `node-exports-info/getCategoryFlags`: takes a category; returns an object with boolean flags `{ patterns, patternTrailers, dirSlash, mainFallback, dotSegmentTargets, strictSegments, legacyTargetLookup, selfReference, selfReferenceFallthrough, requireNullFallthrough, importNullFallthrough, ignoreInvalidExports }` describing that category’s `exports` behavior (see [Flags](#flags))
  - `node-exports-info/getCategoryInfo`: takes a category and an optional `moduleSystem` (`'require'` or `'import'`); returns an object with `conditions` (array or null) and `flags` (from `getCategoryFlags`)
  - `node-exports-info/getConditionsForCategory`: takes a category and an optional `moduleSystem` (`'require'` or `'import'`); returns an array of `exports` "conditions" that is supported, or `null` if `exports` itself is not supported
+ - `node-exports-info/getFlagsForRange`: takes a node semver version range; returns the same shape as `getCategoryFlags`, with each flag guaranteed across every version in the range (see [Ranges](#ranges)). Throws for an invalid range, or one that matches no category
+ - `node-exports-info/getConditionsForRange`: takes a node semver version range and an optional `moduleSystem`; returns the array of conditions supported in every version in the range, or `null` if any version in it does not support conditions (see [Ranges](#ranges))
+ - `node-exports-info/getInfoForRange`: takes a node semver version range and an optional `moduleSystem`; returns an object with `conditions` and `flags`, like `getCategoryInfo` does for a category
  - `node-exports-info/getRange`: takes a category; returns the node semver version range that matches it
  - `node-exports-info/getRangePairs`: returns an array of entries - each a tuple of “semver range” and “category”
  - `node-exports-info/isCategory`: takes a category; returns true if it’s a known category
