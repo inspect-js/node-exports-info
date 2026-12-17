@@ -4,5 +4,5 @@ var makeGetRange = require('node-package-field-info/makeGetRange');
 
 var ranges = require('./ranges');
 
-/** @type {import('./getRange')} */
+/** @type {typeof import('./getRange')} */
 module.exports = makeGetRange(ranges);

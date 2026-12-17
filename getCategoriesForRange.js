@@ -4,5 +4,5 @@ var makeGetCategoriesForRange = require('node-package-field-info/makeGetCategori
 
 var ranges = require('./ranges');
 
-/** @type {import('./getCategoriesForRange')} */
+/** @type {typeof import('./getCategoriesForRange')} */
 module.exports = makeGetCategoriesForRange(ranges);

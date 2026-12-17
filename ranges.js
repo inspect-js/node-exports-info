@@ -1,6 +1,6 @@
 'use strict';
 
-/** @type {import('./ranges.d.ts')} */
+/** @type {typeof import('./ranges.d.ts')} */
 module.exports = {
 	__proto__: null,
 	'>= 23.6 || ^22.18': 'strips-types', // added in 23.6, backported to 22.18

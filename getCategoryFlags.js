@@ -44,7 +44,6 @@ var dirSlashCategories = {
 	'pattern-trailers+json-imports': true
 };
 
-/** @type {import('./getCategoryFlags')} */
 module.exports = makeGetCategoryFlags(isCategory, {
 	patterns: patternsCategories,
 	patternTrailers: patternTrailersCategories,

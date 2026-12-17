@@ -39,7 +39,7 @@ var defaultOnlyCategories = {
 	experimental: true
 };
 
-/** @type {import('./getConditionsForCategory')} */
+/** @type {(category: import('./types').Category, moduleSystem?: 'import' | 'require') => import('./types').Condition[] | null} */
 module.exports = makeGetConditionsForCategory(isCategory, {
 	addonsCategories: nodeAddonsCategories,
 	moduleSyncCategories: moduleSyncCategories,
